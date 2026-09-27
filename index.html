@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Irfan Fauzi · Junior Full Stack Developer</title>
+<meta name="description" content="Portfolio Irfan Fauzi, junior full stack developer (TypeScript, React, NestJS, PostgreSQL, IoT) dengan latar belakang jaringan dan ERP di industri manufaktur.">
+<meta name="author" content="Irfan Fauzi">
+<meta name="theme-color" content="#1A3FCF">
+<link rel="canonical" href="https://fauzeerfan.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A3FCF'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23E6F3FF'%3EIF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Irfan Fauzi · Junior Full Stack Developer">
+<meta property="og:description" content="Dari kabel jaringan sampai layar aplikasi. Cogito ERP, SPECTO IoT, Conecto, Centrum.">
+<meta property="og:url" content="https://fauzeerfan.github.io/">
+<meta property="og:image" content="https://fauzeerfan.github.io/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/plex-sans-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/plex-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/plex-mono-500.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"DotGothic16";src:url(assets/fonts/dotgothic16.woff2) format("woff2");font-weight:400;font-display:swap}
+</style>
+<style>
+:root{
+  --bg:#F2F5F9; --surface:#FFFFFF; --surface-2:#E9EEF5; --ink:#0D1624; --text:#2A3544; --muted:#5B6879;
+  --line:#D8E0EA; --blue:#1C55C6; --blue-soft:#DCE7FB; --orange:#C9650A; --orange-soft:#FCEBD8;
+  --lcd-bg:#1A3FCF; --lcd-ink:#E6F3FF; --lcd-dim:#5A7BF0; --good:#12805C;
+  --shadow:0 1px 2px rgba(13,22,36,.06),0 8px 24px rgba(13,22,36,.06);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --dot:"DotGothic16","IBM Plex Mono",ui-monospace,monospace;
+  --maxw:1120px; --gutter:clamp(16px,4vw,32px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0A1018; --surface:#111A26; --surface-2:#172232; --ink:#EEF3FA; --text:#C8D2DF; --muted:#8C99AB;
+    --line:#233042; --blue:#7EA8FF; --blue-soft:#18274A; --orange:#FFA24D; --orange-soft:#3A2410;
+    --lcd-bg:#1737B8; --lcd-ink:#E6F3FF; --lcd-dim:#4A69E0; --good:#4CC99A;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A1018; --surface:#111A26; --surface-2:#172232; --ink:#EEF3FA; --text:#C8D2DF; --muted:#8C99AB;
+  --line:#233042; --blue:#7EA8FF; --blue-soft:#18274A; --orange:#FFA24D; --orange-soft:#3A2410;
+  --lcd-bg:#1737B8; --lcd-ink:#E6F3FF; --lcd-dim:#4A69E0; --good:#4CC99A;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+}
+/* bahasa */
+:root:not([data-lang="en"]) [data-l="en"], :root[data-lang="en"] [data-l="id"]{display:none!important}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:clamp(28px,4vw,40px);font-weight:750;font-stretch:112%;letter-spacing:-.01em}
+h3{font-size:clamp(22px,2.6vw,28px);font-weight:720;font-stretch:108%}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+.label{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- bar atas ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 15px/1 var(--display);font-stretch:115%;white-space:nowrap}
+.mono-mark{width:30px;height:30px;border-radius:7px;background:var(--lcd-bg);color:var(--lcd-ink);display:grid;place-items:center;font:400 15px/1 var(--dot);letter-spacing:.02em}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--text);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.seg button{all:unset;cursor:pointer;font:600 12px/1 var(--mono);letter-spacing:.06em;padding:8px 10px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.icon-btn{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+.icon-btn svg{width:17px;height:17px}
+@media (max-width:900px){.nav{display:none}.tools{margin-left:auto}}
+
+/* ---------- tombol ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 15px/1 var(--sans);padding:13px 18px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--blue);color:#fff}
+:root[data-theme="dark"] .btn-primary{color:#0A1018}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-primary{color:#0A1018}}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--blue)}
+.btn svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,48px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lcd{display:inline-block;background:var(--lcd-bg);border-radius:10px;padding:12px 16px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.08),inset 0 0 24px rgba(0,0,0,.25);position:relative}
+.lcd::before{content:"";position:absolute;inset:-7px;border-radius:14px;background:#0F1A2B;z-index:-1}
+.lcd pre{margin:0;font:400 clamp(13px,1.6vw,16px)/1.35 var(--dot);color:var(--lcd-ink);text-shadow:0 0 6px rgba(200,230,255,.55);letter-spacing:.06em;white-space:pre}
+.lcd .cur{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lcd-shell{position:relative;isolation:isolate;margin:8px 0 28px 7px;max-width:100%;overflow:hidden;border-radius:14px;padding:7px;background:#0F1A2B;display:inline-block}
+.lcd-shell .lcd::before{display:none}
+h1{font-size:clamp(38px,6.4vw,72px);font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1.02}
+h1 .soft{color:var(--blue)}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch;margin-top:20px;color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.status{margin-top:22px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);max-width:60ch}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--good);margin-top:6px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 22%,transparent)}
+.hero-photo{margin:0;position:relative}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:var(--shadow)}
+.hero-photo figcaption{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:18px 18px 18px 0;display:grid;gap:4px}
+.fact + .fact{padding-left:18px;border-left:1px solid var(--line)}
+.fact b{font:750 clamp(24px,3vw,32px)/1 var(--display);font-stretch:112%;color:var(--ink);font-variant-numeric:tabular-nums}
+.fact > span{font-size:13.5px;color:var(--muted);line-height:1.4}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-photo{max-width:420px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){padding-left:0;border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- section ---------- */
+section{padding-block:clamp(52px,7vw,88px)}
+.sec-head{display:grid;gap:14px;max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
+.sec-head p{font-size:17px;color:var(--text)}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+
+/* ---------- lapisan karier ---------- */
+.layers{display:grid;gap:12px}
+.layer{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.layer-side{padding:20px;display:grid;align-content:start;gap:6px;border-right:1px solid var(--line);position:relative}
+.layer-side .lvl{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.layer-side .name{font:720 20px/1.15 var(--display);font-stretch:110%;color:var(--ink)}
+.layer-main{padding:20px 22px;display:grid;gap:8px}
+.layer-main .role{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.layer-main .role b{color:var(--ink);font-size:17px}
+.layer-main .role span{font:500 13px/1 var(--mono);color:var(--muted)}
+.layer.l3 .layer-side{background:var(--blue-soft)}
+.layer.l3 .layer-side .name{color:var(--blue)}
+.layer.l2 .layer-side{background:color-mix(in srgb,var(--blue-soft) 55%,var(--bg))}
+.layer.l1 .layer-side{background:color-mix(in srgb,var(--blue-soft) 25%,var(--bg))}
+.layers-note{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;font-size:14px;color:var(--muted)}
+@media (max-width:700px){.layer{grid-template-columns:1fr}.layer-side{border-right:0;border-bottom:1px solid var(--line);padding:16px 18px}.layer-main{padding:16px 18px}}
+
+/* ---------- proyek ---------- */
+.proj-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:clamp(36px,5vw,56px)}
+.proj-index a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.proj-index a:hover{border-color:var(--blue)}
+.proj-index img{width:44px;height:44px;object-fit:contain}
+.proj-index b{display:block;font:700 15px/1.2 var(--display);font-stretch:108%}
+.proj-index small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}
+@media (max-width:900px){.proj-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.proj-index{grid-template-columns:1fr}}
+
+.case{padding-block:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:0}
+.case-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:22px}
+.case-head img{width:72px;height:72px;object-fit:contain}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tag{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.tag.hot{background:var(--orange-soft);color:var(--orange)}
+.tagline{font-size:18px;color:var(--text);margin-top:8px;max-width:68ch}
+.case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px)}
+@media (max-width:860px){.case-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.case-head{grid-template-columns:48px minmax(0,1fr);gap:14px}.case-head img{width:48px;height:48px}}
+.block{display:grid;gap:10px;align-content:start}
+.block h4{margin:0;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.block p{max-width:66ch}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{padding-left:18px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-block:22px}
+.stat{background:var(--surface);padding:16px;display:grid;gap:4px;align-content:start}
+.stat b{font:750 26px/1 var(--display);font-stretch:112%;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat > span{font-size:13px;color:var(--muted);line-height:1.35}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12.5px/1 var(--mono);padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+
+/* alur / diagram */
+.flow-wrap{margin-block:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.flow-title{margin-bottom:14px}
+.flow{display:flex;align-items:stretch;gap:0}
+.node{flex:1 1 0;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:4px;align-content:start}
+.node b{font:650 14px/1.25 var(--sans);color:var(--ink)}
+.node > span{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.node.accent{border-color:var(--blue);background:var(--blue-soft)}
+.arrow{flex:0 0 28px;display:grid;place-items:center;color:var(--muted)}
+.arrow svg{width:18px;height:18px}
+.stack-col{flex:1 1 0;display:grid;gap:8px;min-width:0}
+@media (max-width:760px){.flow{flex-direction:column}.arrow{flex-basis:26px}.arrow svg{transform:rotate(90deg)}}
+.stations{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.station{font:500 12.5px/1 var(--mono);padding:8px 10px;border-radius:7px;background:var(--lcd-bg);color:var(--lcd-ink)}
+.stations .sep{color:var(--muted);font-size:13px}
+
+.modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.module{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:3px;align-content:start}
+.module b{font-size:14.5px;color:var(--ink);line-height:1.3}
+.module > span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.module.core{border-color:var(--blue)}
+
+.gallery{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-block:22px}
+.gallery figure{margin:0;display:grid;gap:8px}
+.gallery img{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.gallery figcaption{font-size:12.5px;color:var(--muted)}
+
+.gallery .stackv{display:grid;gap:12px}
+@media (max-width:760px){.gallery{grid-template-columns:1fr}}
+
+.results{width:100%;border-collapse:collapse;font-size:14.5px}
+.results th,.results td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.results th{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.results td:last-child{font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.callout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:12px;background:var(--orange-soft);color:var(--ink);margin-top:18px}
+.callout .time{font:500 13px/1.3 var(--mono);color:var(--orange);white-space:nowrap}
+.callout p{font-size:15px}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-block:24px}
+.screens.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.screen{margin:0;display:grid;gap:8px;align-content:start}
+.screen.main{grid-column:1/-1}
+.screen button{all:unset;cursor:zoom-in;display:block;border-radius:10px}
+.screen button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.screen img{width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.screen figcaption{font-size:13px;color:var(--muted);line-height:1.45}
+@media (max-width:760px){.screens,.screens.three{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(6,10,16,.88);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.lightbox figure{margin:0;display:grid;gap:10px;max-width:min(1600px,100%)}
+.lightbox img{max-width:100%;max-height:82vh;border-radius:10px;object-fit:contain;background:#fff}
+.lightbox figcaption{color:#D6E0EE;font-size:14px;text-align:center}
+.lb-close{all:unset;cursor:pointer;position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;font:600 13px/1 var(--mono);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:9px 12px}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.lessons{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;font-size:15px}
+@media (max-width:760px){.lessons{grid-template-columns:1fr}}
+
+/* ---------- cara kerja ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:6px;counter-increment:s;align-content:start}
+.step::before{content:"0" counter(s);font:500 12px/1 var(--mono);color:var(--blue);letter-spacing:.08em}
+.step b{color:var(--ink);font-size:16px}
+.step > span{font-size:14px;color:var(--muted);line-height:1.5}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.learning{margin-top:18px;font-size:14.5px;color:var(--muted)}
+.learning b{color:var(--ink)}
+
+/* ---------- keahlian ---------- */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start}
+.skill h3{font-size:18px;font-stretch:106%}
+@media (max-width:760px){.skills{grid-template-columns:1fr}}
+
+/* ---------- pendidikan ---------- */
+.edu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,3vw,36px)}
+@media (max-width:860px){.edu{grid-template-columns:1fr}}
+.school{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
+.school + .school{margin-top:12px}
+.school .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.school h3{font-size:20px}
+.school .yrs{font:500 13px/1 var(--mono);color:var(--muted)}
+.grade{display:inline-flex;gap:8px;align-items:baseline;font-weight:600;color:var(--ink)}
+.grade em{font-style:normal;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:var(--orange-soft);color:var(--orange)}
+.courses{display:flex;flex-wrap:wrap;gap:6px}
+.courses span{font-size:12.5px;padding:5px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.certs li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:3px}
+.certs b{color:var(--ink);font-size:15px;line-height:1.35}
+.certs li > span{font-size:13px;color:var(--muted)}
+.certs .score{font:500 12.5px/1 var(--mono);color:var(--good)}
+
+/* ---------- kontak ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.contact-list{display:grid;gap:10px}
+.c-row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.c-row .k{font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.c-row .v{color:var(--ink);font-weight:500;overflow-wrap:anywhere;user-select:all}
+.c-row a.v{user-select:auto}
+.copy{all:unset;cursor:pointer;font:600 12px/1 var(--mono);padding:8px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.copy:hover{border-color:var(--blue);color:var(--blue)}
+@media (max-width:460px){.c-row{grid-template-columns:1fr auto}.c-row .k{grid-column:1/-1}}
+.cv-box{display:grid;gap:12px;align-content:start}
+
+footer{padding-block:28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lcd .cur{animation:none}}
+
+/* ---------- cetak (portfolio PDF) ---------- */
+@page{size:A4;margin:13mm 13mm 14mm}
+@media print{
+  :root{color-scheme:light;
+    --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#EEF2F7; --ink:#0D1624; --text:#2A3544; --muted:#556274;
+    --line:#D6DEE8; --blue:#1C55C6; --blue-soft:#E3ECFC; --orange:#B85C08; --orange-soft:#FDF0E1; --good:#12805C; --shadow:none}
+  html{font-size:13px}
+  body{font-size:10.5pt;line-height:1.5;background:#fff}
+  .top,.cta,.status .dot,.copy,.no-print,.proj-index,.lightbox{display:none!important}
+  .wrap{max-width:none;padding-inline:0}
+  section,.hero{padding-block:0}
+  .band{background:#fff;border:0}
+  .sec-head{margin-bottom:14px}
+  .sec-head p{font-size:11pt}
+  h1{font-size:34pt}
+  h2{font-size:22pt}
+  h3{font-size:16pt}
+  .lead{font-size:11.5pt;margin-top:12px}
+  .hero-grid{grid-template-columns:1.3fr .7fr;gap:18px}
+  .hero-photo{max-width:none}
+  .facts{grid-template-columns:repeat(4,1fr);margin-top:18px}
+  .fact{padding:10px 10px 10px 0}.fact + .fact{padding-left:10px;border-top:0!important;border-left:1px solid var(--line)!important}
+  .fact:nth-child(3){padding-left:10px}
+  .fact b{font-size:18pt}
+  .print-contact{display:flex!important}
+  .page{break-before:page}
+  .case{break-before:page;border-top:0;padding-top:0}
+  .case-grid{grid-template-columns:1fr 1fr}
+  .flow{flex-direction:row}.arrow svg{transform:none}
+  .stats{grid-template-columns:repeat(4,1fr);margin-block:12px}
+  .stat b{font-size:17pt}
+  .flow-wrap,.gallery,.modules,.table-wrap,.callout,.layer,.step,.skill,.school,.certs li,.stats,.c-row{break-inside:avoid}
+  .gallery{grid-template-columns:1.2fr 1fr;margin-block:12px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .skills{grid-template-columns:1fr 1fr}
+  .edu{grid-template-columns:1.2fr .8fr}
+  .contact{grid-template-columns:1fr 1fr}
+  .layer{grid-template-columns:170px 1fr}
+  .layer-side{border-right:1px solid var(--line);border-bottom:0}
+  .modules{grid-template-columns:repeat(4,1fr)}
+  .results{font-size:9.5pt}
+  .results th,.results td{padding:6px 10px}
+  footer{display:none}
+  a{color:inherit;text-decoration:none}
+  .lcd pre{font-size:10pt}
+}
+.print-contact{display:none;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:10pt;color:var(--text)}
+.print-contact b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Irfan Fauzi"><span class="mono-mark" aria-hidden="true">IF</span>Irfan Fauzi</a>
+    <nav class="nav" aria-label="Navigasi">
+      <a href="#profil"><span data-l="id">Profil</span><span data-l="en">Profile</span></a>
+      <a href="#proyek"><span data-l="id">Proyek</span><span data-l="en">Projects</span></a>
+      <a href="#cara-kerja"><span data-l="id">Cara Kerja</span><span data-l="en">How I Work</span></a>
+      <a href="#keahlian"><span data-l="id">Keahlian</span><span data-l="en">Skills</span></a>
+      <a href="#pendidikan"><span data-l="id">Pendidikan</span><span data-l="en">Education</span></a>
+      <a href="#kontak"><span data-l="id">Kontak</span><span data-l="en">Contact</span></a>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Bahasa / Language">
+        <button type="button" id="btn-id" data-set-lang="id" aria-pressed="true">ID</button>
+        <button type="button" id="btn-en" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="btn-theme" aria-label="Ganti tema terang/gelap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="lcd-shell" aria-hidden="true"><div class="lcd"><pre>IRFAN FAUZI
+FULL STACK DEV (JR)
+NET > ERP > APP > IOT
+STATUS: OPEN TO WORK<span class="cur">_</span></pre></div></div>
+          <h1>
+            <span data-l="id">Dari kabel jaringan <span class="soft">sampai layar aplikasi.</span></span>
+            <span data-l="en">From the network cable <span class="soft">to the app screen.</span></span>
+          </h1>
+          <p class="lead" data-l="id">Saya Irfan Fauzi, junior full stack developer dengan 5 tahun pengalaman IT di pabrik sarung jok otomotif. Saya pernah mengelola jaringannya, mengonfigurasi ERP-nya, lalu membangun aplikasi internalnya dengan TypeScript, React, NestJS, dan PostgreSQL, termasuk perangkat IoT yang mengirim data langsung ke ERP.</p>
+          <p class="lead" data-l="en">I'm Irfan Fauzi, a junior full stack developer with 5 years of IT experience at an automotive seat cover factory. I ran its network, configured its ERP, then built its internal applications with TypeScript, React, NestJS, and PostgreSQL, including IoT devices that send data straight into the ERP.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#proyek"><span data-l="id">Lihat proyek</span><span data-l="en">See projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost cv-link" data-cv="id" href="assets/cv/Irfan-Fauzi-CV-ID.pdf" target="_blank" rel="noopener"><span data-l="id">Unduh CV</span><span data-l="en">Download CV</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+          </div>
+          <p class="status"><span class="dot" aria-hidden="true"></span>
+            <span data-l="id">Terbuka untuk posisi full stack, backend, frontend, IT/ERP, dan IoT. Bersedia bekerja di Bandung, Jabodetabek, atau remote.</span>
+            <span data-l="en">Open to full stack, backend, frontend, IT/ERP, and IoT roles. Available in Bandung, Greater Jakarta, or remote.</span>
+          </p>
+          <div class="print-contact">
+            <span><b>Email</b> broirfanfauzi@gmail.com</span><span><b>WhatsApp</b> +62 822 1191 0320</span><span><b>LinkedIn</b> linkedin.com/in/fauzeerfan</span><span><b>Web</b> fauzeerfan.github.io</span>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/img/specto-irfan.webp" width="900" height="1125" alt="Irfan Fauzi memegang perangkat SPECTO v1.0 dengan layar LCD yang menampilkan suhu dan kelembapan">
+          <figcaption>
+            <span data-l="id">SPECTO v1.0, perangkat monitoring ruang server yang saya rakit dan program untuk skripsi.</span>
+            <span data-l="en">SPECTO v1.0, the server-room monitor I assembled and programmed for my thesis.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <div class="fact"><b class="num"><span data-l="id">5 tahun</span><span data-l="en">5 years</span></b><span data-l="id">pengalaman IT di industri manufaktur</span><span data-l="en">of IT experience in manufacturing</span></div>
+        <div class="fact"><b class="num"><span data-l="id">3,82</span><span data-l="en">3.82</span></b><span data-l="id">IPK S1 Teknik Informatika, Cum Laude</span><span data-l="en">GPA in Informatics, Cum Laude</span></div>
+        <div class="fact"><b class="num">4</b><span data-l="id">aplikasi internal dibangun end-to-end</span><span data-l="en">internal apps built end to end</span></div>
+        <div class="fact"><b class="num"><span data-l="id">99,62%</span><span data-l="en">99.62%</span></b><span data-l="id">uptime SPECTO selama uji 7×24 jam</span><span data-l="en">SPECTO uptime over a 7×24 h test</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROFIL / LAPISAN ================= -->
+  <section id="profil" class="band page">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label"><span data-l="id">Profil</span><span data-l="en">Profile</span></span>
+        <h2><span data-l="id">Tiga lapisan dari pabrik yang sama</span><span data-l="en">Three layers of the same factory</span></h2>
+        <p data-l="id">Saya bekerja di PT Seikou Seat Cover dari 2021 sampai 2026 dan dua kali dipromosikan. Setiap peran membuka satu lapisan dari sistem yang sama. Karena itu, saat menulis aplikasi saya sudah paham jaringan tempat aplikasi itu berjalan dan proses bisnis yang dilayaninya.</p>
+        <p data-l="en">I worked at PT Seikou Seat Cover from 2021 to 2026 and was promoted twice. Each role opened one layer of the same system. So when I write an application, I already know the network it runs on and the business process it serves.</p>
+      </div>
+      <div class="layers">
+        <div class="layer l3">
+          <div class="layer-side"><span class="lvl"><span data-l="id">Lapisan 3</span><span data-l="en">Layer 3</span></span><span class="name"><span data-l="id">Aplikasi</span><span data-l="en">Application</span></span></div>
+          <div class="layer-main">
+            <div class="role"><b>Junior Full Stack Developer</b><span><span data-l="id">Des 2025 – Agu 2026</span><span data-l="en">Dec 2025 – Aug 2026</span></span></div>
+            <p data-l="id">Membangun 4 aplikasi web internal dari skema database sampai antarmuka, dipakai bagian produksi, MSDC, HRD, dan Sales. Menghubungkan perangkat ESP32 di setiap stasiun produksi ke ERP sehingga progres produksi tercatat otomatis.</p>
+            <p data-l="en">Built 4 internal web applications from database schema to user interface, used by Production, MSDC, HR, and Sales. Connected ESP32 devices at every production station to the ERP so production progress is recorded automatically.</p>
+          </div>
+        </div>
+        <div class="layer l2">
+          <div class="layer-side"><span class="lvl"><span data-l="id">Lapisan 2</span><span data-l="en">Layer 2</span></span><span class="name"><span data-l="id">Proses bisnis</span><span data-l="en">Business process</span></span></div>
+          <div class="layer-main">
+            <div class="role"><b>ERP Functional System</b><span>Jan 2025 – Nov 2025</span></div>
+            <p data-l="id">Mengonfigurasi modul ERP produksi, inventori, dan pembelian beserta master data dan hak akses. Memetakan proses manual ke alur ERP, lalu menjalankan UAT dan pelatihan pengguna lintas departemen.</p>
+            <p data-l="en">Configured the production, inventory, and purchasing ERP modules along with master data and access rights. Mapped manual processes into ERP workflows, then ran UAT and user training across departments.</p>
+          </div>
+        </div>
+        <div class="layer l1">
+          <div class="layer-side"><span class="lvl"><span data-l="id">Lapisan 1</span><span data-l="en">Layer 1</span></span><span class="name"><span data-l="id">Jaringan</span><span data-l="en">Network</span></span></div>
+          <div class="layer-main">
+            <div class="role"><b>Network Engineer</b><span><span data-l="id">Sep 2021 – Des 2024</span><span data-l="en">Sep 2021 – Dec 2024</span></span></div>
+            <p data-l="id">Mengelola switching, routing, VLAN, dan firewall FortiGate untuk area kantor dan produksi. Memimpin restrukturisasi jaringan dan server yang memisahkan lalu lintas produksi dari kantor, serta memberi dukungan L2 di seluruh pabrik.</p>
+            <p data-l="en">Managed switching, routing, VLANs, and FortiGate firewalls for office and production areas. Led a network and server restructuring that separated production traffic from office traffic, and provided L2 support across the factory.</p>
+          </div>
+        </div>
+      </div>
+      <div class="layers-note">
+        <span data-l="id">Kuliah S1 2022–2026 sambil bekerja penuh waktu.</span><span data-l="en">Completed my degree (2022–2026) while working full time.</span>
+        <span data-l="id">Magang IT di STMIK Tasikmalaya, Jul–Nov 2020.</span><span data-l="en">IT intern at STMIK Tasikmalaya, Jul–Nov 2020.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROYEK ================= -->
+  <section id="proyek">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label"><span data-l="id">Proyek</span><span data-l="en">Projects</span></span>
+        <h2><span data-l="id">Sistem yang dipakai setiap hari</span><span data-l="en">Systems people use every day</span></h2>
+        <p data-l="id">Empat sistem internal yang saya bangun untuk PT Seikou Seat Cover. Kode sumber dan datanya milik perusahaan, jadi yang saya tampilkan adalah masalah, solusi, arsitektur, hasil, dan tangkapan layar dari aplikasi yang berjalan (nama karyawan dan alamat server disamarkan). Klik gambar untuk memperbesar.</p>
+        <p data-l="en">Four internal systems I built for PT Seikou Seat Cover. The source code and data belong to the company, so this page shows the problem, the solution, the architecture, the results, and screenshots from the running apps (employee names and server addresses are blurred). Click an image to enlarge it.</p>
+      </div>
+
+      <div class="proj-index">
+        <a href="#cogito"><img src="assets/img/logo-cogito.webp" alt="" width="44" height="44"><span><b>Cogito ERP</b><small data-l="id">ERP manufaktur + IoT</small><small data-l="en">Manufacturing ERP + IoT</small></span></a>
+        <a href="#specto"><img src="assets/img/logo-specto.webp" alt="" width="44" height="44"><span><b>SPECTO</b><small data-l="id">Monitoring ruang server (skripsi)</small><small data-l="en">Server-room monitoring (thesis)</small></span></a>
+        <a href="#conecto"><img src="assets/img/logo-conecto.webp" alt="" width="44" height="44"><span><b>Conecto</b><small data-l="id">Workspace lintas departemen</small><small data-l="en">Cross-department workspace</small></span></a>
+        <a href="#centrum"><img src="assets/img/logo-centrum.webp" alt="" width="44" height="44"><span><b>Centrum</b><small data-l="id">Portal 22 aplikasi</small><small data-l="en">Portal for 22 apps</small></span></a>
+      </div>
+
+      <!-- ---------- COGITO ---------- -->
+      <article class="case" id="cogito">
+        <div class="case-head">
+          <img src="assets/img/logo-cogito.webp" alt="Logo Cogito" width="72" height="72">
+          <div>
+            <div class="case-meta"><span class="tag hot"><span data-l="id">Proyek utama</span><span data-l="en">Flagship</span></span><span class="tag">2025 – 2026</span></div>
+            <h3>Cogito ERP</h3>
+            <p class="tagline" data-l="id">ERP manufaktur yang menerima data langsung dari perangkat di lantai produksi.</p>
+            <p class="tagline" data-l="en">A manufacturing ERP that receives data straight from devices on the production floor.</p>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="block">
+            <h4><span data-l="id">Masalah</span><span data-l="en">Problem</span></h4>
+            <p data-l="id">Progres produksi dicatat manual di setiap stasiun lalu diketik ulang ke sistem. Datanya terlambat, rawan salah, dan sulit ditelusuri per order produksi.</p>
+            <p data-l="en">Production progress was written down by hand at each station and typed into the system later. The data arrived late, contained errors, and was hard to trace per production order.</p>
+          </div>
+          <div class="block">
+            <h4><span data-l="id">Solusi</span><span data-l="en">Solution</span></h4>
+            <p data-l="id">Setiap stasiun kerja dipasangi perangkat ESP32: varian Sparsha (LCD 16×2 dan tombol) dan Dhristi (LCD 20×4 dan scanner). Perangkat mengirim data ke API, lalu ERP menampilkan output, NG, WIP, dan kehadiran secara langsung. Modul produksi ini kemudian berkembang menjadi inti ERP 11 modul.</p>
+            <p data-l="en">Every workstation got an ESP32 device: the Sparsha variant (16×2 LCD and buttons) and the Dhristi variant (20×4 LCD and a scanner). The devices send data to the API, and the ERP shows output, defects (NG), WIP, and attendance as they happen. This production module later grew into the core of an 11-module ERP.</p>
+          </div>
+        </div>
+
+        <div class="screens">
+          <figure class="screen main"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/cogito-dashboard.webp" width="1600" height="820" alt="Production dashboard: real-time status of every station from Cutting to Finished Goods, with WIP, defects, and defect rate."></button><figcaption><span data-l="id">Dashboard produksi: status real-time tiap stasiun dari Cutting sampai Finished Goods, lengkap dengan WIP, NG, dan defect rate.</span><span data-l="en">Production dashboard: real-time status of every station from Cutting to Finished Goods, with WIP, defects, and defect rate.</span></figcaption></figure>
+          <figure class="screen"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/cogito-modules.webp" width="1600" height="824" alt="Module hub: 11 modules and 117 menus in one system, with quick search."></button><figcaption><span data-l="id">Pusat modul: 11 modul dan 117 menu dalam satu sistem, dengan pencarian cepat.</span><span data-l="en">Module hub: 11 modules and 117 menus in one system, with quick search.</span></figcaption></figure>
+          <figure class="screen"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/cogito-qc.webp" width="1600" height="824" alt="Quality Control station: operators mark each set GOOD or NOT GOOD, and order progress updates instantly."></button><figcaption><span data-l="id">Stasiun Quality Control: operator menandai setiap set GOOD atau NOT GOOD, progres order langsung ter-update.</span><span data-l="en">Quality Control station: operators mark each set GOOD or NOT GOOD, and order progress updates instantly.</span></figcaption></figure>
+        </div>
+
+        <div class="flow-wrap">
+          <p class="label flow-title"><span data-l="id">Alur produksi yang dilacak</span><span data-l="en">Production flow being tracked</span></p>
+          <div class="stations" aria-label="Cutting Entan, Cutting Pond, Check Panel, Sewing, Quality Control, Packing, Finished Goods">
+            <span class="station">Cutting Entan</span><span class="sep">→</span><span class="station">Cutting Pond</span><span class="sep">→</span><span class="station">Check Panel</span><span class="sep">→</span><span class="station">Sewing</span><span class="sep">→</span><span class="station">Quality Control</span><span class="sep">→</span><span class="station">Packing</span><span class="sep">→</span><span class="station">Finished Goods</span>
+          </div>
+        </div>
+
+        <div class="flow-wrap">
+          <p class="label flow-title"><span data-l="id">Arsitektur</span><span data-l="en">Architecture</span></p>
+          <div class="flow">
+            <div class="node"><b><span data-l="id">Perangkat stasiun</span><span data-l="en">Station devices</span></b><span data-l="id">ESP32 + LCD, tombol, scanner. 6 konfigurasi perangkat, kirim JSON via HTTP.</span><span data-l="en">ESP32 + LCD, buttons, scanner. 6 device configurations sending JSON over HTTP.</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node accent"><b>NestJS REST API</b><span data-l="id">35+ modul backend, JWT & hak akses per menu, Swagger, scheduler.</span><span data-l="en">35+ backend modules, JWT & per-menu access rights, Swagger, scheduler.</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node"><b>PostgreSQL + Prisma</b><span data-l="id">180+ tabel, 31 migrasi skema, traceability per order.</span><span data-l="en">180+ tables, 31 schema migrations, traceability per order.</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="stack-col">
+              <div class="node"><b><span data-l="id">React ERP</span><span data-l="en">React ERP</span></b><span data-l="id">11 modul, 117 menu, dashboard & laporan.</span><span data-l="en">11 modules, 117 menus, dashboards & reports.</span></div>
+              <div class="node"><b><span data-l="id">Asisten AI & WhatsApp</span><span data-l="en">AI assistant & WhatsApp</span></b><span data-l="id">Tanya data NG, output, WIP (LLM via Groq); notifikasi otomatis.</span><span data-l="en">Ask about NG, output, WIP (LLM via Groq); automatic notifications.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>11</b><span data-l="id">modul ERP</span><span data-l="en">ERP modules</span></div>
+          <div class="stat"><b>180+</b><span data-l="id">tabel database</span><span data-l="en">database tables</span></div>
+          <div class="stat"><b>400+</b><span data-l="id">endpoint API</span><span data-l="en">API endpoints</span></div>
+          <div class="stat"><b>6</b><span data-l="id">konfigurasi perangkat stasiun</span><span data-l="en">station device configurations</span></div>
+        </div>
+
+        <p class="label" style="margin-bottom:10px"><span data-l="id">Modul</span><span data-l="en">Modules</span></p>
+        <div class="modules">
+          <div class="module core"><b>Production (NextG)</b><span data-l="id">Eksekusi, monitoring, dan traceability cut & sew</span><span data-l="en">Cut & sew execution, monitoring, traceability</span></div>
+          <div class="module"><b>Finance & Accounting</b><span data-l="id">Buku besar, piutang, utang, kas & bank, pajak</span><span data-l="en">Ledger, AR, AP, cash & bank, tax</span></div>
+          <div class="module"><b>Procurement</b><span data-l="id">Permintaan, PO, penerimaan, evaluasi vendor</span><span data-l="en">Requests, POs, receiving, vendor rating</span></div>
+          <div class="module"><b>Sales & Distribution</b><span data-l="id">Penawaran, sales order, surat jalan, retur</span><span data-l="en">Quotes, sales orders, delivery, returns</span></div>
+          <div class="module"><b>Warehouse & Inventory</b><span data-l="id">Stok, mutasi, stock opname, valuasi</span><span data-l="en">Stock, transfers, stock counts, valuation</span></div>
+          <div class="module"><b>PPIC & Planning</b><span data-l="id">Forecast, MPS, BOM, routing, MRP</span><span data-l="en">Forecast, MPS, BOM, routing, MRP</span></div>
+          <div class="module"><b>Human Capital</b><span data-l="id">Kepegawaian, cuti, lembur, payroll PPh 21 & BPJS</span><span data-l="en">Staff data, leave, overtime, payroll with tax</span></div>
+          <div class="module"><b>Quality Management</b><span data-l="id">Inspeksi, ketidaksesuaian, tindakan korektif</span><span data-l="en">Inspections, nonconformance, corrective action</span></div>
+          <div class="module"><b>Maintenance & Asset</b><span data-l="id">Preventive maintenance, work order, downtime</span><span data-l="en">Preventive maintenance, work orders, downtime</span></div>
+          <div class="module"><b>Customer Relationship</b><span data-l="id">Prospek, peluang, pipeline penjualan</span><span data-l="en">Leads, opportunities, sales pipeline</span></div>
+          <div class="module"><b>Administration</b><span data-l="id">Pengguna, hak akses, persetujuan, audit trail</span><span data-l="en">Users, access rights, approvals, audit trail</span></div>
+        </div>
+
+        <div class="case-grid" style="margin-top:24px">
+          <div class="block">
+            <h4><span data-l="id">Peran saya</span><span data-l="en">My role</span></h4>
+            <p data-l="id">Analisis kebutuhan bersama pengguna produksi, desain database, backend, frontend, firmware ESP32, sampai pendampingan pengguna saat go-live.</p>
+            <p data-l="en">Requirements analysis with production users, database design, backend, frontend, ESP32 firmware, and user support during go-live.</p>
+          </div>
+          <div class="block">
+            <h4>Stack</h4>
+            <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">ESP32 / C++</span><span class="chip">Recharts</span><span class="chip">Three.js</span><span class="chip">Groq LLM</span></div>
+          </div>
+        </div>
+        
+      </article>
+
+      <!-- ---------- SPECTO ---------- -->
+      <article class="case" id="specto">
+        <div class="case-head">
+          <img src="assets/img/logo-specto.webp" alt="Logo SPECTO" width="72" height="72">
+          <div>
+            <div class="case-meta"><span class="tag hot"><span data-l="id">Skripsi</span><span data-l="en">Thesis</span></span><span class="tag">2025 – 2026</span></div>
+            <h3>SPECTO</h3>
+            <p class="tagline" data-l="id">Monitoring ruang server berbasis IoT yang lahir dari insiden nyata.</p>
+            <p class="tagline" data-l="en">IoT server-room monitoring that grew out of a real incident.</p>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="block">
+            <h4><span data-l="id">Masalah</span><span data-l="en">Problem</span></h4>
+            <p data-l="id">Suatu malam AC ruang server mati dan baru ketahuan keesokan paginya. Server sudah overheat dan mati sendiri. Saat itu ruangan hanya dicek manual dua kali sehari, jadi masalah di luar jam kerja bisa luput berjam-jam.</p>
+            <p data-l="en">One night the server-room air conditioner stopped, and nobody noticed until the next morning. By then the server had overheated and shut itself down. The room was only checked by hand twice a day, so problems outside working hours could go unnoticed for hours.</p>
+          </div>
+          <div class="block">
+            <h4><span data-l="id">Solusi</span><span data-l="en">Solution</span></h4>
+            <ul class="list">
+              <li data-l="id">ESP32 dengan sensor DHT22 (suhu & kelembapan), MQ-2 (asap), dan flame sensor; LCD dan tombol snooze.</li>
+              <li data-l="en">ESP32 with DHT22 (temperature & humidity), MQ-2 (smoke), and flame sensors; LCD and a snooze button.</li>
+              <li data-l="id">Notifikasi WhatsApp & email saat kondisi bahaya atau perangkat offline, dengan deteksi transisi agar tidak spam.</li>
+              <li data-l="en">WhatsApp & email alerts for danger or offline devices, with transition detection so alerts don't spam.</li>
+              <li data-l="id">Buffer data lokal saat jaringan putus, lalu dikirim ulang begitu tersambung.</li>
+              <li data-l="en">Local data buffer during network outages, re-sent once the connection returns.</li>
+              <li data-l="id">Tiered storage di PostgreSQL (data mentah → rekap per jam → rekap harian) dan modul maintenance dengan ekspor PDF.</li>
+              <li data-l="en">Tiered storage in PostgreSQL (raw → hourly → daily rollups) and a maintenance module with PDF export.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure class="tall">
+            <img src="assets/img/specto-dashboard.webp" width="1300" height="617" alt="Dashboard SPECTO menampilkan suhu 25°C, kelembapan 53%, status asap dan api aman, serta grafik tren 24 jam">
+            <figcaption><span data-l="id">Dashboard real-time: suhu, kelembapan, asap, api, dan tren 24 jam.</span><span data-l="en">Real-time dashboard: temperature, humidity, smoke, flame, and a 24-hour trend.</span></figcaption>
+          </figure>
+          <div class="stackv">
+            <figure>
+              <img src="assets/img/specto-device.webp" width="1400" height="788" alt="Perangkat SPECTO dalam casing akrilik dengan layar LCD biru">
+              <figcaption><span data-l="id">Perangkat final: PCB custom, casing akrilik, LCD 20×4.</span><span data-l="en">Final device: custom PCB, acrylic case, 20×4 LCD.</span></figcaption>
+            </figure>
+          </div>
+          <figure>
+            <img src="assets/img/specto-maintenance.webp" width="1300" height="617" alt="Halaman maintenance SPECTO dengan checksheet pengujian sensor">
+            <figcaption><span data-l="id">Checksheet maintenance digital dengan ekspor PDF.</span><span data-l="en">Digital maintenance checksheet with PDF export.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/specto-report.webp" width="1300" height="617" alt="Dialog pembuatan laporan SPECTO harian">
+            <figcaption><span data-l="id">Laporan harian, mingguan, dan bulanan siap unduh.</span><span data-l="en">Daily, weekly, and monthly reports ready to download.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="flow-wrap">
+          <p class="label flow-title"><span data-l="id">Arsitektur</span><span data-l="en">Architecture</span></p>
+          <div class="flow">
+            <div class="node"><b><span data-l="id">Sensor</span><span data-l="en">Sensors</span></b><span>DHT22 · MQ-2 · Flame</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node"><b>ESP32</b><span data-l="id">Kompensasi pembacaan, buffer offline, LCD, snooze.</span><span data-l="en">Reading compensation, offline buffer, LCD, snooze.</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node accent"><b>NestJS API</b><span data-l="id">Validasi ambang batas, deteksi offline, cron rekap data.</span><span data-l="en">Threshold checks, offline detection, cron rollups.</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node"><b>PostgreSQL</b><span data-l="id">Mentah → per jam → harian.</span><span data-l="en">Raw → hourly → daily.</span></div>
+            <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node"><b><span data-l="id">Pengguna</span><span data-l="en">Users</span></b><span data-l="id">Dashboard React, WhatsApp, email.</span><span data-l="en">React dashboard, WhatsApp, email.</span></div>
+          </div>
+        </div>
+
+        <div class="case-grid">
+          <div class="block">
+            <h4><span data-l="id">Hasil pengujian</span><span data-l="en">Test results</span></h4>
+            <div class="table-wrap">
+              <table class="results">
+                <thead><tr><th><span data-l="id">Pengujian</span><span data-l="en">Test</span></th><th><span data-l="id">Hasil</span><span data-l="en">Result</span></th></tr></thead>
+                <tbody>
+                  <tr><td><span data-l="id">Kasus uji fungsional (black box)</span><span data-l="en">Functional test cases (black box)</span></td><td><span data-l="id">40 / 40 sesuai</span><span data-l="en">40 / 40 passed</span></td></tr>
+                  <tr><td><span data-l="id">Error suhu setelah kompensasi</span><span data-l="en">Temperature error after compensation</span></td><td><span data-l="id">0,09 °C</span><span data-l="en">0.09 °C</span></td></tr>
+                  <tr><td><span data-l="id">Error kelembapan setelah kompensasi</span><span data-l="en">Humidity error after compensation</span></td><td><span data-l="id">0,7% RH</span><span data-l="en">0.7% RH</span></td></tr>
+                  <tr><td><span data-l="id">Latency sensor ke dashboard (rata-rata)</span><span data-l="en">Sensor-to-dashboard latency (average)</span></td><td><span data-l="id">2,93 detik</span><span data-l="en">2.93 s</span></td></tr>
+                  <tr><td><span data-l="id">Uptime selama observasi 7×24 jam</span><span data-l="en">Uptime over a 7×24 h observation</span></td><td><span data-l="id">99,62%</span><span data-l="en">99.62%</span></td></tr>
+                  <tr><td><span data-l="id">Data hilang saat jaringan putus</span><span data-l="en">Data lost during network outages</span></td><td>0%</td></tr>
+                  <tr><td><span data-l="id">Waktu tiba notifikasi (rata-rata)</span><span data-l="en">Alert delivery time (average)</span></td><td><span data-l="id">6,8 detik</span><span data-l="en">6.8 s</span></td></tr>
+                  <tr><td><span data-l="id">Skor UAT (Technology Acceptance Model)</span><span data-l="en">UAT score (Technology Acceptance Model)</span></td><td><span data-l="id">4,42 / 5</span><span data-l="en">4.42 / 5</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="block">
+            <h4><span data-l="id">Terbukti di lapangan</span><span data-l="en">Proven in the field</span></h4>
+            <div class="callout" style="margin-top:0">
+              <span class="time"><span data-l="id">18 Mei 2026<br>02.51</span><span data-l="en">18 May 2026<br>02:51</span></span>
+              <p data-l="id">Alarm suhu tinggi sampai ke teknisi dalam hitungan detik. Penanganan dimulai 9 menit kemudian, dan kondisi ruangan kembali normal dalam 23 menit. Tanpa SPECTO, kejadian dini hari seperti ini baru akan ketahuan pagi harinya.</p>
+              <p data-l="en">A high-temperature alarm reached the technician within seconds. Handling started 9 minutes later, and the room was back to normal within 23 minutes. Without SPECTO, an early-morning event like this would only have been found the next morning.</p>
+            </div>
+            <h4 style="margin-top:14px">Stack</h4>
+            <div class="chips"><span class="chip">ESP32 / Arduino C++</span><span class="chip">NestJS</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">PostgreSQL</span><span class="chip">Prisma</span><span class="chip">Recharts</span><span class="chip">jsPDF</span><span class="chip">WhatsApp & SMTP</span></div>
+            <p class="note" data-l="id">Metode: prototyping dua iterasi, kalibrasi sensor, black box, ISO/IEC 25010, dan UAT berbasis TAM.</p>
+            <p class="note" data-l="en">Method: two-iteration prototyping, sensor calibration, black-box testing, ISO/IEC 25010, and TAM-based UAT.</p>
+          </div>
+        </div>
+        <div class="flow-wrap" style="margin-bottom:0">
+          <p class="label flow-title"><span data-l="id">Yang saya pelajari dari SPECTO</span><span data-l="en">What SPECTO taught me</span></p>
+          <ul class="list lessons"><li data-l="id">Sensor murah bisa akurat bila dikalibrasi. Setelah kompensasi, error suhu tinggal 0,09 °C.</li><li data-l="en">Cheap sensors can be accurate once calibrated. After compensation, the temperature error was only 0.09 °C.</li><li data-l="id">Alarm yang terlalu sering akan diabaikan. Notifikasi hanya dikirim saat status berubah, dan perangkat punya tombol snooze.</li><li data-l="en">Alarms that fire too often get ignored. Alerts are only sent when the status changes, and the device has a snooze button.</li><li data-l="id">Jaringan pabrik tidak selalu stabil, jadi perangkat menyimpan data sendiri lalu mengirim ulang saat tersambung.</li><li data-l="en">Factory networks are not always stable, so the device stores readings itself and re-sends them once reconnected.</li><li data-l="id">Data sensor setiap beberapa detik cepat membengkak. Rekap per jam dan harian menjaga database tetap ringan untuk laporan jangka panjang.</li><li data-l="en">Sensor data every few seconds grows fast. Hourly and daily rollups keep the database light for long-term reports.</li></ul>
+        </div>
+      </article>
+
+      <!-- ---------- CONECTO ---------- -->
+      <article class="case" id="conecto">
+        <div class="case-head">
+          <img src="assets/img/logo-conecto.webp" alt="Logo Conecto" width="72" height="72">
+          <div>
+            <div class="case-meta"><span class="tag">2026</span></div>
+            <h3>Conecto</h3>
+            <p class="tagline" data-l="id">Satu workspace untuk semua departemen, dikemas seperti liga sepak bola.</p>
+            <p class="tagline" data-l="en">One workspace for every department, presented like a football league.</p>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="block">
+            <h4><span data-l="id">Masalah</span><span data-l="en">Problem</span></h4>
+            <p data-l="id">Data kerja departemen tersebar di berkas Excel, grup chat, dan aplikasi kecil yang terpisah. Laporan biaya, log insiden, dan dokumen serah terima sulit dicari dan tidak punya jejak audit.</p>
+            <p data-l="en">Department work data was spread across Excel files, chat groups, and separate small apps. Cost reports, incident logs, and handover documents were hard to find and had no audit trail.</p>
+          </div>
+          <div class="block">
+            <h4><span data-l="id">Solusi</span><span data-l="en">Solution</span></h4>
+            <p data-l="id">Setiap departemen tampil sebagai klub dengan starting line-up anggotanya. Klik pemain untuk membuka workspace pribadi, klik bola untuk workspace bersama departemen. Departemen baru otomatis mendapat kerangka menu standar, dan status setiap modul (aktif atau masih dikembangkan) terlihat di sidebar.</p>
+            <p data-l="en">Each department appears as a club with its members as the starting line-up. Click a player to open a personal workspace, or the ball to open the department's shared workspace. New departments get a standard menu skeleton automatically, and the sidebar shows whether each module is live or still in development.</p>
+          </div>
+        </div>
+
+        <div class="screens three">
+          <figure class="screen main"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/conecto-league.webp" width="1600" height="547" alt="League page: each department appears as a club, with its members and live modules."></button><figcaption><span data-l="id">Halaman liga: setiap departemen tampil sebagai klub, lengkap dengan jumlah anggota dan modul aktif.</span><span data-l="en">League page: each department appears as a club, with its members and live modules.</span></figcaption></figure>
+          <figure class="screen"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/conecto-lineup.webp" width="1600" height="824" alt="MSDC starting line-up: click a player for a personal workspace, or the ball for the department workspace."></button><figcaption><span data-l="id">Starting line-up MSDC: klik pemain untuk workspace pribadi, klik bola untuk workspace departemen.</span><span data-l="en">MSDC starting line-up: click a player for a personal workspace, or the ball for the department workspace.</span></figcaption></figure>
+          <figure class="screen"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/conecto-printer.webp" width="1600" height="825" alt="Printer Cost Control: monthly ink cost, top users, CSV import."></button><figcaption><span data-l="id">Printer Cost Control: biaya tinta per bulan, pengguna terbesar, impor CSV.</span><span data-l="en">Printer Cost Control: monthly ink cost, top users, CSV import.</span></figcaption></figure>
+          <figure class="screen"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/conecto-nametag.webp" width="1600" height="825" alt="Nametag Creator for HR: 10 cards per A4 page, QR codes, PDF export."></button><figcaption><span data-l="id">Nametag Creator untuk HRD: 10 kartu per halaman A4, QR code, ekspor PDF.</span><span data-l="en">Nametag Creator for HR: 10 cards per A4 page, QR codes, PDF export.</span></figcaption></figure>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>15</b><span data-l="id">modul aktif</span><span data-l="en">live modules</span></div>
+          <div class="stat"><b>542</b><span data-l="id">baris data dimigrasi dari DB lama & Excel</span><span data-l="en">records migrated from a legacy DB & Excel</span></div>
+          <div class="stat"><b>110+</b><span data-l="id">endpoint API</span><span data-l="en">API endpoints</span></div>
+          <div class="stat"><b>3</b><span data-l="id">departemen aktif: MSDC, HRD, Sales</span><span data-l="en">live departments: MSDC, HR, Sales</span></div>
+        </div>
+        <div class="modules">
+          <div class="module"><b><span data-l="id">Infrastruktur IT & biaya</span><span data-l="en">IT infrastructure & cost</span></b><span data-l="id">Monitoring jaringan (auto-refresh), biaya printer, data seluler, telepon kantor, impor CSV</span><span data-l="en">Network monitoring (auto-refresh), printer, mobile data, and phone costs, CSV import</span></div>
+          <div class="module"><b><span data-l="id">Risiko, insiden & perubahan</span><span data-l="en">Risk, incidents & change</span></b><span data-l="id">Contingency plan dengan matriks risiko 3×3, log insiden jaringan, Henkaten 4M</span><span data-l="en">Contingency plans with a 3×3 risk matrix, network incident log, Henkaten 4M changes</span></div>
+          <div class="module"><b><span data-l="id">Kontrol dokumen</span><span data-l="en">Document control</span></b><span data-l="id">BAST dengan penomoran otomatis dan cetak A4/F4, penjelajah berkas NAS</span><span data-l="en">Handover documents (BAST) with auto numbering and A4/F4 print, NAS file browser</span></div>
+          <div class="module"><b><span data-l="id">Proyek & desain</span><span data-l="en">Projects & design</span></b><span data-l="id">Kuesioner UAT (TAM) dengan link publik, pembuat nametag + QR, flyer perusahaan</span><span data-l="en">UAT questionnaire (TAM) with public link, nametag + QR generator, company flyer</span></div>
+          <div class="module"><b><span data-l="id">Administrasi</span><span data-l="en">Administration</span></b><span data-l="id">Manajemen pengguna, role, dan audit log seluruh percobaan login</span><span data-l="en">User and role management, audit log of every login attempt</span></div>
+        </div>
+        <div class="case-grid" style="margin-top:24px">
+          <div class="block">
+            <h4><span data-l="id">Peran saya</span><span data-l="en">My role</span></h4>
+            <p data-l="id">Mengubah berkas Excel dan aplikasi lama menjadi modul terstruktur, menulis skrip migrasi dan seed data, serta membuat agen Python untuk speed test jaringan terjadwal.</p>
+            <p data-l="en">Turned Excel files and older apps into structured modules, wrote the migration and seed scripts, and built a Python agent for scheduled network speed tests.</p>
+          </div>
+          <div class="block">
+            <h4>Stack</h4>
+            <div class="chips"><span class="chip">React</span><span class="chip">Tailwind CSS v4</span><span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Swagger</span><span class="chip">Python</span></div>
+          </div>
+        </div>
+        
+      </article>
+
+      <!-- ---------- CENTRUM ---------- -->
+      <article class="case" id="centrum">
+        <div class="case-head">
+          <img src="assets/img/logo-centrum.webp" alt="Logo Centrum" width="72" height="72">
+          <div>
+            <div class="case-meta"><span class="tag">2026</span></div>
+            <h3>Centrum</h3>
+            <p class="tagline" data-l="id">Portal satu pintu untuk 22 aplikasi perusahaan, lengkap dengan peta 3D.</p>
+            <p class="tagline" data-l="en">A single entry point for 22 company applications, complete with a 3D map.</p>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="block">
+            <h4><span data-l="id">Yang dibangun</span><span data-l="en">What I built</span></h4>
+            <ul class="list">
+              <li data-l="id">Kartu aplikasi dengan tombol buka alamat lokal atau publik.</li>
+              <li data-l="en">App cards that open either the local or the public address.</li>
+              <li data-l="id">Urutan kartu drag-and-drop yang disimpan dalam satu transaksi database.</li>
+              <li data-l="en">Drag-and-drop card ordering saved in a single database transaction.</li>
+              <li data-l="id">Login admin JWT dengan password ter-hash bcrypt, plus mode gelap tanpa kedipan saat halaman dibuka.</li>
+              <li data-l="en">JWT admin login with bcrypt-hashed passwords, plus dark mode without a flash on page load.</li>
+              <li data-l="id">Migrasi dari json-server ke PostgreSQL dengan ID lama dipertahankan dan seed yang aman dijalankan berulang.</li>
+              <li data-l="en">Migration from json-server to PostgreSQL that keeps the old IDs, with an idempotent seed.</li>
+              <li data-l="id">Health check otomatis ke setiap aplikasi (maksimal 6 permintaan paralel, batas waktu 5 detik) untuk status online/offline.</li>
+              <li data-l="en">Automatic health checks for every app (up to 6 parallel requests, 5-second timeout) for online/offline status.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Company Island</h4>
+            <p data-l="id">Peta 3D ekosistem aplikasi (10 pulau departemen, 46 aplikasi) yang digabungkan ke dalam Centrum. Paket Three.js baru diunduh saat tombol ditekan, jadi portal tetap terbuka cepat. Rute internal peta memakai MemoryRouter agar URL portal tetap bersih.</p>
+            <p data-l="en">A 3D map of the application ecosystem (10 department islands, 46 apps), merged into Centrum. The Three.js bundle only downloads when the button is pressed, so the portal still opens quickly. The map's internal routes use a MemoryRouter so the portal's URLs stay clean.</p>
+            <h4 style="margin-top:8px"><span data-l="id">Asisten AI "Uzi"</span><span data-l="en">"Uzi" AI assistant</span></h4>
+            <p data-l="id">Widget chat yang juga dipakai di aplikasi lain. Memakai LLM via Groq, dan tetap berjalan dengan basis pengetahuan bawaan bila API key tidak diisi.</p>
+            <p data-l="en">A chat widget shared with the other apps. It uses an LLM via Groq and falls back to a built-in knowledge base when no API key is set.</p>
+          </div>
+        </div>
+
+        <div class="screens">
+          <figure class="screen main"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/centrum-island.webp" width="1600" height="825" alt="Company Island: 10 departments as islands and 46 apps on a 3D map, with online/offline status, day/night mode, and graphics quality settings."></button><figcaption><span data-l="id">Company Island: 10 departemen sebagai pulau dan 46 aplikasi dalam peta 3D, dengan status online/offline, mode siang/malam, dan pengaturan kualitas grafis.</span><span data-l="en">Company Island: 10 departments as islands and 46 apps on a 3D map, with online/offline status, day/night mode, and graphics quality settings.</span></figcaption></figure>
+          <figure class="screen"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/centrum-portal.webp" width="1600" height="825" alt="Centrum portal: app cards with category, developer, and local or public launch buttons."></button><figcaption><span data-l="id">Portal Centrum: kartu aplikasi dengan kategori, pembuat, dan tombol buka lokal atau publik.</span><span data-l="en">Centrum portal: app cards with category, developer, and local or public launch buttons.</span></figcaption></figure>
+          <figure class="screen"><button type="button" aria-label="Perbesar gambar"><img src="assets/img/centrum-island-msdc.webp" width="1600" height="824" alt="MSDC island detail: app list with health-check status (server addresses blurred)."></button><figcaption><span data-l="id">Detail pulau MSDC: daftar aplikasi beserta status health check (alamat server disamarkan).</span><span data-l="en">MSDC island detail: app list with health-check status (server addresses blurred).</span></figcaption></figure>
+        </div>
+        <div class="chips" style="margin-top:20px"><span class="chip">React</span><span class="chip">React Query</span><span class="chip">dnd-kit</span><span class="chip">Three.js / React Three Fiber</span><span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span></div>
+        
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CARA KERJA ================= -->
+  <section id="cara-kerja" class="band page">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label"><span data-l="id">Cara kerja</span><span data-l="en">How I work</span></span>
+        <h2><span data-l="id">Cepat dengan AI, teliti sebelum rilis</span><span data-l="en">Fast with AI, careful before release</span></h2>
+        <p data-l="id">Saya memakai AI sebagai pair programmer. AI mempercepat penulisan kode, sementara pemahaman masalah, keputusan desain, review, dan pengujian tetap saya pegang. Semua yang saya rilis adalah tanggung jawab saya.</p>
+        <p data-l="en">I use AI as a pair programmer. It speeds up writing code, while understanding the problem, design decisions, review, and testing stay with me. Everything I release is my responsibility.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b><span data-l="id">Turun ke lapangan</span><span data-l="en">Go to the floor</span></b><span data-l="id">Observasi dan wawancara operator atau admin sebelum menulis kode.</span><span data-l="en">Observe and interview operators or admins before writing code.</span></div>
+        <div class="step"><b><span data-l="id">Tulis spesifikasi</span><span data-l="en">Write the spec</span></b><span data-l="id">Alur, aturan bisnis, model data, dan kriteria selesai.</span><span data-l="en">Flows, business rules, data model, and definition of done.</span></div>
+        <div class="step"><b><span data-l="id">Bangun bersama AI</span><span data-l="en">Build with AI</span></b><span data-l="id">Kode dibuat per modul kecil dari spesifikasi yang jelas.</span><span data-l="en">Code is generated in small modules from a clear spec.</span></div>
+        <div class="step"><b><span data-l="id">Review & rapikan</span><span data-l="en">Review & refine</span></b><span data-l="id">Baca ulang, sesuaikan dengan konvensi proyek, cek keamanan dan hak akses.</span><span data-l="en">Read it through, match project conventions, check security and access rights.</span></div>
+        <div class="step"><b><span data-l="id">Uji bersama pengguna</span><span data-l="en">Test with users</span></b><span data-l="id">Uji fungsional, lalu UAT dengan pengguna yang akan memakainya.</span><span data-l="en">Functional testing, then UAT with the people who will use it.</span></div>
+        <div class="step"><b><span data-l="id">Rilis & pantau</span><span data-l="en">Release & monitor</span></b><span data-l="id">Backup database sebelum update, pantau, dan perbaiki dari masukan.</span><span data-l="en">Back up the database before updates, monitor, and fix from feedback.</span></div>
+      </div>
+      <p class="learning" data-l="id"><b>Sedang saya perdalam:</b> automated testing (Jest), Docker dan deployment ke cloud, serta struktur data dan algoritma.</p>
+      <p class="learning" data-l="en"><b>Currently deepening:</b> automated testing (Jest), Docker and cloud deployment, and data structures & algorithms.</p>
+    </div>
+  </section>
+
+  <!-- ================= KEAHLIAN ================= -->
+  <section id="keahlian">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label"><span data-l="id">Keahlian</span><span data-l="en">Skills</span></span>
+        <h2><span data-l="id">Alat yang saya pakai sehari-hari</span><span data-l="en">Tools I use every day</span></h2>
+      </div>
+      <div class="skills">
+        <div class="skill"><h3>Frontend</h3><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Tailwind CSS</span><span class="chip">Vite</span><span class="chip">HTML & CSS</span><span class="chip">React Query</span><span class="chip">Recharts</span><span class="chip">Three.js</span></div></div>
+        <div class="skill"><h3>Backend & API</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">REST API</span><span class="chip">JWT & RBAC</span><span class="chip">Swagger / OpenAPI</span><span class="chip">Cron scheduler</span><span class="chip">WhatsApp & email</span></div></div>
+        <div class="skill"><h3>Database</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Prisma ORM</span><span class="chip"><span data-l="id">Migrasi & seeding</span><span data-l="en">Migrations & seeding</span></span><span class="chip"><span data-l="id">Pemodelan relasional</span><span data-l="en">Relational modeling</span></span><span class="chip"><span data-l="id">Data time-series</span><span data-l="en">Time-series data</span></span></div></div>
+        <div class="skill"><h3>IoT & Embedded</h3><div class="chips"><span class="chip">ESP32</span><span class="chip">Arduino C++</span><span class="chip">DHT22 · MQ-2 · Flame</span><span class="chip">LCD I2C</span><span class="chip"><span data-l="id">Desain PCB</span><span data-l="en">PCB design</span></span><span class="chip"><span data-l="id">Buffer offline</span><span data-l="en">Offline buffering</span></span></div></div>
+        <div class="skill"><h3><span data-l="id">Jaringan & Infrastruktur</span><span data-l="en">Networking & Infrastructure</span></h3><div class="chips"><span class="chip">Routing & switching</span><span class="chip">VLAN</span><span class="chip">FortiGate</span><span class="chip">MikroTik (MTCNA)</span><span class="chip"><span data-l="id">Administrasi server</span><span data-l="en">Server administration</span></span><span class="chip">L2 support</span></div></div>
+        <div class="skill"><h3><span data-l="id">ERP & Analisis Bisnis</span><span data-l="en">ERP & Business Analysis</span></h3><div class="chips"><span class="chip"><span data-l="id">Pemetaan proses bisnis</span><span data-l="en">Process mapping</span></span><span class="chip"><span data-l="id">Spesifikasi fungsional</span><span data-l="en">Functional specs</span></span><span class="chip">UAT</span><span class="chip"><span data-l="id">Pelatihan pengguna</span><span data-l="en">User training</span></span></div></div>
+        <div class="skill"><h3><span data-l="id">Tools & Cara Kerja</span><span data-l="en">Tools & Workflow</span></h3><div class="chips"><span class="chip">Git & GitHub</span><span class="chip">VS Code</span><span class="chip">pgAdmin</span><span class="chip">Prisma Studio</span><span class="chip">AI-assisted development</span></div></div>
+        <div class="skill"><h3><span data-l="id">Desain & Komunikasi</span><span data-l="en">Design & Communication</span></h3><div class="chips"><span class="chip">Adobe Photoshop</span><span class="chip">Adobe Illustrator</span><span class="chip"><span data-l="id">Dokumentasi teknis</span><span data-l="en">Technical writing</span></span><span class="chip">Public speaking</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PENDIDIKAN ================= -->
+  <section id="pendidikan" class="band page">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label"><span data-l="id">Pendidikan & sertifikasi</span><span data-l="en">Education & certifications</span></span>
+        <h2><span data-l="id">Lulus Cum Laude sambil bekerja</span><span data-l="en">Graduated Cum Laude while working</span></h2>
+      </div>
+      <div class="edu">
+        <div>
+          <div class="school">
+            <div class="row"><h3>Universitas Teknologi Bandung</h3><span class="yrs">2022 – 2026</span></div>
+            <p><span data-l="id">S1 Teknik Informatika, Fakultas Industri Kreatif</span><span data-l="en">Bachelor's Degree in Informatics, Faculty of Creative Industry</span></p>
+            <p class="grade"><span data-l="id">IPK 3,82 / 4,00</span><span data-l="en">GPA 3.82 / 4.00</span><em>Cum Laude</em></p>
+            <p class="muted" style="font-size:14px"><span data-l="id">Lulus 11 Juli 2026 · 145 SKS · diselesaikan sambil bekerja penuh waktu</span><span data-l="en">Graduated 11 July 2026 · 145 credits · completed while working full time</span></p>
+            <p style="font-size:14.5px"><b style="color:var(--ink)"><span data-l="id">Skripsi:</span><span data-l="en">Thesis:</span></b> <span data-l="id">Rancang Bangun SPECTO: Sistem Monitoring Ruang Server Berbasis Internet of Things (Studi Kasus: PT Seikou Seat Cover)</span><span data-l="en">Design and Development of SPECTO: An IoT-Based Server Room Monitoring System (Case Study: PT Seikou Seat Cover)</span></p>
+            <p class="label" style="margin-top:6px"><span data-l="id">Mata kuliah relevan (nilai A)</span><span data-l="en">Relevant courses (grade A)</span></p>
+            <div class="courses"><span>Web Programming I & II</span><span data-l="id">Sistem Basis Data</span><span data-l="en">Database Systems</span><span data-l="id">Basis Data Terdistribusi</span><span data-l="en">Distributed Databases</span><span>Object Oriented Programming I & II</span><span data-l="id">Rekayasa Perangkat Lunak</span><span data-l="en">Software Engineering</span><span data-l="id">Pengujian Perangkat Lunak</span><span data-l="en">Software Testing</span><span data-l="id">Jaringan Komputer I & II</span><span data-l="en">Computer Networks I & II</span><span data-l="id">Sistem Mikrokontroler</span><span data-l="en">Microcontroller Systems</span><span>Artificial Intelligence</span><span data-l="id">Manajemen Proyek Perangkat Lunak</span><span data-l="en">Software Project Management</span></div>
+          </div>
+          <div class="school">
+            <div class="row"><h3>SMK Negeri 2 Tasikmalaya</h3><span class="yrs">2018 – 2021</span></div>
+            <p><span data-l="id">Teknik Komputer dan Jaringan</span><span data-l="en">Computer and Network Engineering (vocational high school)</span></p>
+            <p class="grade"><span data-l="id">Nilai rata-rata akhir 87,67 / 100</span><span data-l="en">Final average grade 87.67 / 100</span></p>
+          </div>
+        </div>
+        <ul class="certs">
+          <li><b>Android Development Associate (ADA)</b><span>Logical Operations · Universitas Teknologi Bandung · 2026</span><span class="score"><span data-l="id">Skor 100 / 100</span><span data-l="en">Score 100 / 100</span></span></li>
+          <li><b>Project Integration Methodology of Excellence (PRIME)</b><span>Logical Operations · Universitas Teknologi Bandung · 2026</span><span class="score"><span data-l="id">Skor 96 / 100</span><span data-l="en">Score 96 / 100</span></span></li>
+          <li><b>Google Cloud Arcade Facilitator</b><span data-l="id">Google Cloud · 2025 · membimbing peserta menyelesaikan lab cloud</span><span data-l="en">Google Cloud · 2025 · guided learners through hands-on cloud labs</span></li>
+          <li><b>MikroTik Certified Network Associate (MTCNA)</b><span>MikroTik · 2021</span></li>
+          <li><b><span data-l="id">Sertifikat Kompetensi Jaringan Komputer</span><span data-l="en">Computer Networking Competency Certificate</span></b><span>2021</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAK ================= -->
+  <section id="kontak">
+    <div class="wrap">
+      <div class="contact">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="label"><span data-l="id">Kontak</span><span data-l="en">Contact</span></span>
+          <h2><span data-l="id">Mari ngobrol</span><span data-l="en">Let's talk</span></h2>
+          <p data-l="id">Saya sedang mencari peran full stack, backend, frontend, IT/ERP, atau IoT. Paling cepat dihubungi lewat email atau WhatsApp. Saya bisa mulai bekerja segera.</p>
+          <p data-l="en">I'm looking for a full stack, backend, frontend, IT/ERP, or IoT role. Email or WhatsApp is the fastest way to reach me, and I can start right away.</p>
+          <div class="cv-box no-print" style="margin-top:10px">
+            <div class="label"><span data-l="id">Unduh CV (PDF)</span><span data-l="en">Download CV (PDF)</span></div>
+            <div class="cta" style="margin-top:0">
+              <a class="btn btn-ghost cv-link" data-cv="id" href="assets/cv/Irfan-Fauzi-CV-ID.pdf" target="_blank" rel="noopener">CV Bahasa Indonesia</a>
+              <a class="btn btn-ghost cv-link" data-cv="en" href="assets/cv/Irfan-Fauzi-CV-EN.pdf" target="_blank" rel="noopener">CV English</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-list">
+          <div class="c-row"><span class="k">Email</span><span class="v" id="c-email">broirfanfauzi@gmail.com</span><button type="button" class="copy" data-copy="broirfanfauzi@gmail.com"><span data-l="id">Salin</span><span data-l="en">Copy</span></button></div>
+          <div class="c-row"><span class="k">WhatsApp</span><span class="v">+62 822 1191 0320</span><button type="button" class="copy" data-copy="+6282211910320"><span data-l="id">Salin</span><span data-l="en">Copy</span></button></div>
+          <div class="c-row"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/fauzeerfan" target="_blank" rel="noopener">linkedin.com/in/fauzeerfan</a><span></span></div>
+          <div class="c-row"><span class="k">GitHub</span><a class="v" href="https://github.com/fauzeerfan" target="_blank" rel="noopener">github.com/fauzeerfan</a><span></span></div>
+          <div class="c-row"><span class="k"><span data-l="id">Lokasi</span><span data-l="en">Location</span></span><span class="v" style="user-select:auto"><span data-l="id">Bandung · siap di Jabodetabek atau remote</span><span data-l="en">Bandung, Indonesia · open to Greater Jakarta or remote</span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Gambar diperbesar"><button type="button" class="lb-close" id="lb-close"><span data-l="id">Tutup</span><span data-l="en">Close</span></button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Irfan Fauzi</span>
+    <span data-l="id">Dibuat dengan HTML, CSS, dan JavaScript murni. Tanpa framework, tanpa server.</span>
+    <span data-l="en">Built with plain HTML, CSS, and JavaScript. No framework, no server.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  // ---------- bahasa ----------
+  var TITLES={id:'Irfan Fauzi · Junior Full Stack Developer',en:'Irfan Fauzi · Junior Full Stack Developer'};
+  function setLang(l){
+    root.setAttribute('data-lang',l); root.setAttribute('lang',l);
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-lang')===l))});
+    document.querySelectorAll('.cv-link[data-cv]').forEach(function(a){ if(a.closest('.hero')) a.setAttribute('href',cvHref(l)); });
+    store('if-lang',l);
+  }
+  function pickLang(){
+    var q=(location.search.match(/[?&]lang=(id|en)/)||[])[1]; if(q) return q;
+    var h=location.hash.replace('#',''); if(h==='en'||h==='id') return h;
+    var s=store('if-lang'); if(s==='en'||s==='id') return s;
+    return (navigator.language||'id').toLowerCase().indexOf('id')===0?'id':'en';
+  }
+  // ---------- tautan CV ----------
+  var host=location.hostname, local=(location.protocol==='file:'||/github\.io$|localhost|127\.0\.0\.1/.test(host)||host==='');
+  var BASE=local?'':'https://fauzeerfan.github.io/';
+  function cvHref(l){return BASE+'assets/cv/Irfan-Fauzi-CV-'+(l==='en'?'EN':'ID')+'.pdf'}
+  document.querySelectorAll('.cv-link[data-cv]').forEach(function(a){a.setAttribute('href',cvHref(a.getAttribute('data-cv')))});
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
+  setLang(pickLang());
+  // ---------- tema ----------
+  var tb=document.getElementById('btn-theme');
+  var savedTheme=store('if-theme'); if(savedTheme==='dark'||savedTheme==='light') root.setAttribute('data-theme',savedTheme);
+  tb.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next); store('if-theme',next);
+  });
+  // ---------- salin ----------
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.getAttribute('data-copy'), orig=btn.innerHTML;
+      function done(ok){btn.textContent=ok?(root.getAttribute('data-lang')==='en'?'Copied':'Tersalin'):(root.getAttribute('data-lang')==='en'?'Select it':'Pilih teks');setTimeout(function(){btn.innerHTML=orig},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){selectText(btn);done(false)})}else{selectText(btn);done(false)}
+    });
+  });
+  function selectText(btn){var v=btn.parentNode.querySelector('.v');if(!v)return;var r=document.createRange();r.selectNodeContents(v);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  // ---------- perbesar screenshot ----------
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap'), lastBtn=null;
+  function closeLb(){lb.hidden=true;document.body.style.overflow='';lbImg.removeAttribute('src');if(lastBtn)lastBtn.focus()}
+  document.querySelectorAll('.screen button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var img=b.querySelector('img'), cap=b.parentNode.querySelector('figcaption');
+      var lang=root.getAttribute('data-lang')==='en'?'en':'id', c=cap&&cap.querySelector('[data-l="'+lang+'"]');
+      lbImg.src=img.getAttribute('src'); lbImg.alt=img.alt; lbCap.textContent=c?c.textContent:'';
+      lastBtn=b; lb.hidden=false; document.body.style.overflow='hidden'; document.getElementById('lb-close').focus();
+    });
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lb-close'||e.target.closest('#lb-close'))closeLb()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)closeLb()});
+})();
+</script>
+</body>
+</html>
