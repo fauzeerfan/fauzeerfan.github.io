@@ -270,6 +270,16 @@ section{padding-block:clamp(52px,7vw,88px)}
 .certs b{color:var(--ink);font-size:15px;line-height:1.35}
 .certs li > span{font-size:13px;color:var(--muted)}
 .certs .score{font:500 12.5px/1 var(--mono);color:var(--good)}
+.edu-side{display:grid;gap:12px;align-content:start}
+.langs{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.langs ul{list-style:none;margin:0;padding:0;display:grid}
+.langs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.langs li:first-child{border-top:0;padding-top:2px}
+.langs li:last-child{padding-bottom:0}
+.langs b{color:var(--ink);font-size:15px}
+.langs .lvl{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--muted);text-align:right}
+.langs .lvl.mid{color:var(--orange)}
+.langs .note{grid-column:1 / -1;font-size:13px;color:var(--muted)}
 
 /* ---------- kontak ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
@@ -835,13 +845,24 @@ STATUS: OPEN TO WORK<span class="cur">_</span></pre></div></div>
             <p class="grade"><span data-l="id">Nilai rata-rata akhir 87,67 / 100</span><span data-l="en">Final average grade 87.67 / 100</span></p>
           </div>
         </div>
-        <ul class="certs">
-          <li><b>Android Development Associate (ADA)</b><span>Logical Operations · Universitas Teknologi Bandung · 2026</span><span class="score"><span data-l="id">Skor 100 / 100</span><span data-l="en">Score 100 / 100</span></span></li>
-          <li><b>Project Integration Methodology of Excellence (PRIME)</b><span>Logical Operations · Universitas Teknologi Bandung · 2026</span><span class="score"><span data-l="id">Skor 96 / 100</span><span data-l="en">Score 96 / 100</span></span></li>
-          <li><b>Google Cloud Arcade Facilitator</b><span data-l="id">Google Cloud · 2025 · membimbing peserta menyelesaikan lab cloud</span><span data-l="en">Google Cloud · 2025 · guided learners through hands-on cloud labs</span></li>
-          <li><b>MikroTik Certified Network Associate (MTCNA)</b><span>MikroTik · 2021</span></li>
-          <li><b><span data-l="id">Sertifikat Kompetensi Jaringan Komputer</span><span data-l="en">Computer Networking Competency Certificate</span></b><span>2021</span></li>
-        </ul>
+        <div class="edu-side">
+          <ul class="certs">
+            <li><b>Android Development Associate (ADA)</b><span>Logical Operations · Universitas Teknologi Bandung · 2026</span><span class="score"><span data-l="id">Skor 100 / 100</span><span data-l="en">Score 100 / 100</span></span></li>
+            <li><b>Project Integration Methodology of Excellence (PRIME)</b><span>Logical Operations · Universitas Teknologi Bandung · 2026</span><span class="score"><span data-l="id">Skor 96 / 100</span><span data-l="en">Score 96 / 100</span></span></li>
+            <li><b>TOEFL</b><span>Universitas Teknologi Bandung · 2026</span><span class="score"><span data-l="id">Skor 497</span><span data-l="en">Score 497</span></span></li>
+            <li><b>Google Cloud Arcade Facilitator</b><span data-l="id">Google Cloud · 2025 · membimbing peserta menyelesaikan lab cloud</span><span data-l="en">Google Cloud · 2025 · guided learners through hands-on cloud labs</span></li>
+            <li><b>MikroTik Certified Network Associate (MTCNA)</b><span>MikroTik · 2021</span></li>
+            <li><b><span data-l="id">Sertifikat Kompetensi Jaringan Komputer</span><span data-l="en">Computer Networking Competency Certificate</span></b><span>2021</span></li>
+          </ul>
+          <div class="langs">
+            <span class="label"><span data-l="id">Bahasa</span><span data-l="en">Languages</span></span>
+            <ul>
+              <li><b><span data-l="id">Indonesia</span><span data-l="en">Indonesian</span></b><span class="lvl"><span data-l="id">Bahasa ibu</span><span data-l="en">Native</span></span></li>
+              <li><b><span data-l="id">Sunda</span><span data-l="en">Sundanese</span></b><span class="lvl"><span data-l="id">Bahasa ibu</span><span data-l="en">Native</span></span></li>
+              <li><b><span data-l="id">Inggris</span><span data-l="en">English</span></b><span class="lvl mid"><span data-l="id">Menengah</span><span data-l="en">Intermediate</span></span><span class="note"><span data-l="id">Membaca dan menulis dokumentasi teknis sehari-hari; percakapan sedang ditingkatkan</span><span data-l="en">Reads and writes technical documentation daily; spoken English improving</span></span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
